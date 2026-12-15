@@ -1,0 +1,16 @@
+# Captured slide caches & exported files (never commit user data)
+captures/
+*.pdf
+*.zip
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tmp
+session.meta
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

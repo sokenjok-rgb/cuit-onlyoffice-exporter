@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "在线课件后台极速扫描 6.5",
+  "version": "6.5.1",
+  "description": "秒开检测、不抢鼠标、支持真后台与多标签并发扫描 ONLYOFFICE 课件，独立小窗常驻不消失，直连本地悬浮目录控制台。",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:19527/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_title": "课件后台极速扫描 6.5（支持多开）",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "js": ["page_bridge.js"]
+    },
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "js": ["content.js"]
+    }
+  ]
+}
